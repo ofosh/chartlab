@@ -1,0 +1,8 @@
+node_modules
+.next
+dist
+.data
+apps/api/src/generated
+pnpm-lock.yaml
+prisma/migrations
+next-env.d.ts

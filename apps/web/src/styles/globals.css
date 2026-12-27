@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+/* ChartLab design tokens. Each one becomes a Tailwind class, e.g. bg-navy, text-accent. */
+@theme {
+  --color-navy: #101b2a;
+  --color-panel: #172b45;
+  --color-accent: #38bdf8;
+  --color-positive: #16a34a;
+  --color-negative: #ef4444;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-line: #263b57;
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+
+  --radius-control: 4px;
+  --radius-panel: 8px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-navy);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

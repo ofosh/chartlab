@@ -1,0 +1,55 @@
+// The connection URL lives in prisma.config.ts (Prisma 7), not here.
+// Phase 1 has only the market directory. User tables arrive with Phase 2.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../apps/api/src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProviderStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum MarketCategory {
+  FOREX
+  GOLD
+  CRYPTO
+  INDICES
+  COMMODITIES
+}
+
+model DataProvider {
+  id             String         @id @default(uuid()) @db.Uuid
+  name           String         @unique
+  status         ProviderStatus @default(DISABLED)
+  capabilities   Json           @default("{}")
+  licensingNotes String?        @map("licensing_notes")
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  symbols        MarketSymbol[]
+
+  @@map("data_providers")
+}
+
+model MarketSymbol {
+  id             String         @id @default(uuid()) @db.Uuid
+  symbol         String         @unique
+  name           String
+  category       MarketCategory
+  providerId     String         @map("provider_id") @db.Uuid
+  providerSymbol String         @map("provider_symbol")
+  /// Decimal places shown for prices
+  precision      Int
+  minTick        Decimal        @map("min_tick") @db.Decimal(20, 10)
+  sessionConfig  Json           @default("{}") @map("session_config")
+  isActive       Boolean        @default(false) @map("is_active")
+  provider       DataProvider   @relation(fields: [providerId], references: [id], onDelete: Restrict)
+
+  @@unique([providerId, providerSymbol])
+  @@index([category, isActive])
+  @@map("market_symbols")
+}

@@ -1,0 +1,21 @@
+# Optional alternative to `pnpm db:start`, for machines that have Docker.
+# Run one or the other: both use port 5432.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: chartlab
+      POSTGRES_PASSWORD: chartlab_dev_only
+      POSTGRES_DB: chartlab
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U chartlab -d chartlab']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
